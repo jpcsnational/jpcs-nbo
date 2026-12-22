@@ -13,6 +13,7 @@ Why things are the way they are. Add a row when a choice is made or changed.
 | 2026-12-22 | The JPCS logo, redrawn as a vector                                                           | Only small image files were available. Replace it if JPCS has the original design file.            |
 | 2026-12-22 | Set up the repository before the design                                                      | The design is still being decided, so mockups stay out of the repository.                          |
 | 2026-12-22 | Work branches go to `testing`, then `main`                                                   | Changes are checked together before the public sees them.                                          |
+| 2026-12-22 | The repository belongs to the `jpcsnational` organization                                    | It stays with JPCS when a maintainer leaves.                                                       |
 
 ## Still open
 
