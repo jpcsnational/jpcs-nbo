@@ -1,0 +1,13 @@
+#!/bin/sh
+# Checks the commit's name. See docs/workflow/git-and-prs.md
+fail() { printf 'commit-msg: %s\n' "$1" >&2; exit 1; }
+
+subject=$(head -n 1 "$1")
+case "$subject" in Merge\ * | Revert\ * | fixup!\ *) exit 0 ;; esac
+
+printf '%s' "$subject" | grep -qE '^(feat|fix|ui|content|refactor|test|docs|chore|ci|deps)(\([a-z0-9-]+\))?!?: [^A-Z ].*[^.]$' ||
+  fail 'write it like "feat(events): show the poster", in lower case with no full stop.'
+[ "${#subject}" -le 72 ] || fail 'keep the first line to 72 characters.'
+grep -qiE '^co-authored-by:|generated with .*(claude|copilot|chatgpt|cursor)' "$1" &&
+  fail 'remove the attribution lines.'
+exit 0

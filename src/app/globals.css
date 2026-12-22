@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+
+/*
+ * Every colour, font and breakpoint on the site is defined here.
+ * Tailwind's own palette is switched off, so only these names work (bg-brand, text-ink...).
+ * The colours come from the JPCS logo: maroon, orange, and the navy and yellow of its seal.
+ */
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+
+  --color-*: initial;
+  --color-page: #ffffff;
+  --color-ink: #2a1512;
+  --color-brand: #9c3029;
+  --color-accent: #ea8a34;
+  --color-navy: #1e2a5a;
+  --color-sun: #f8d34a;
+}
+
+@layer base {
+  body {
+    @apply bg-page font-sans text-base text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0ms !important;
+    transition-duration: 0ms !important;
+  }
+}

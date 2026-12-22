@@ -1,0 +1,11 @@
+#!/bin/sh
+# Changes reach main and testing through pull requests only.
+while read -r _ _ remote _; do
+  case "$remote" in
+    refs/heads/main | refs/heads/testing)
+      printf 'pre-push: open a pull request instead of pushing to %s.\n' "${remote#refs/heads/}" >&2
+      exit 1
+      ;;
+  esac
+done
+exit 0

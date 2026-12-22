@@ -1,0 +1,32 @@
+# Weekly package updates into testing. Small updates arrive together, major ones separately.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: testing
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Manila
+    cooldown:
+      default-days: 5
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: deps
+    groups:
+      small-updates:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: testing
+    schedule:
+      interval: monthly
+      timezone: Asia/Manila
+    cooldown:
+      default-days: 5
+    commit-message:
+      prefix: deps
+    groups:
+      actions:
+        patterns: ['*']
