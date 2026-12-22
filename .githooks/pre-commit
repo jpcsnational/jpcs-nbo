@@ -1,0 +1,13 @@
+#!/bin/sh
+# Quick checks before every commit. The full checks run on GitHub and with `npm run ci`.
+fail() { printf 'pre-commit: %s\n' "$1" >&2; exit 1; }
+
+case "$(git symbolic-ref --short HEAD 2>/dev/null)" in
+  main | testing) fail 'do not commit here. Run: git switch -c <type>/<name>' ;;
+esac
+
+secret=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '(^|/)\.env($|\.)|\.(pem|key|p12)$' | grep -v '\.env\.example$')
+[ -n "$secret" ] && fail "these files may hold secrets: $secret"
+
+git diff --cached --name-only -z --diff-filter=ACMR | xargs -0 -r npx --no-install prettier --check --ignore-unknown ||
+  fail 'run "npm run format:fix", then stage the files again.'
