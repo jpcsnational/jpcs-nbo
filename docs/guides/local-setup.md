@@ -5,7 +5,7 @@ You need [Node.js 24](https://nodejs.org) (check with `node --version`), [Git](h
 ## First time
 
 ```bash
-git clone https://github.com/m-njp/jpcs-nbo.git
+git clone https://github.com/jpcsnational/jpcs-nbo.git
 cd jpcs-nbo
 npm run setup
 npm run dev
